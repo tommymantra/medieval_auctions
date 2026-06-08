@@ -1,0 +1,75 @@
+body {
+    padding: 10px;
+    font-family: 'IM Fell English', serif;
+    font-size: 1.1rem;
+    background: #cf763b;
+}
+
+.description {
+    font-size: 0.8rem;
+}
+
+.listing, .watchlist, .bid,
+.create, .close_auction, .won_auction,
+.comment, .category_listings {
+    margin: 10px;
+    margin-bottom: 10px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    border: 1px solid lightgray;
+    margin-bottom: 10px;
+    margin-left: 0;
+}
+
+.price {
+    font-size: 1rem;
+}
+
+.title {
+    color: black;
+}
+
+.title:hover {
+    color: #5c1a1a;
+}
+
+.create div {
+    margin-bottom: 10px;
+}
+
+.all_comments li {
+    margin-bottom: 10px;
+}
+
+.category_listings li {
+    margin-bottom: 30px;
+}
+
+textarea {
+    display: block;
+}
+
+input[type="number"] {
+    display: block;
+}
+
+img {
+    display: block;
+    max-height: 190px;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    color: black;
+}
+
+a:hover {
+    color: #5c1a1a;
+
+}

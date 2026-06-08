@@ -1,0 +1,115 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="listing">
+    <!-- display title, current price, description, image, user -->
+        <h1>{{ listing.title }}</h1>
+
+        <ul>
+            <li><div class="price">Price: ${{ listing.price }}</div></li>
+            <li><div class="description">Seller: {{ listing.seller }}</div></li>
+            <li><div class="description">Description: {{ listing.description }}</div></li>
+            {% if listing.image %}
+                <img src="{{ listing.image }}" alt="{{ listing.title }}" style="width: 200px;">
+            {% endif %}
+        </ul>
+
+        <!-- if user signed in -->
+        {% if user.is_authenticated %}
+            <!-- if listing active -->
+            {% if not listing.closed %}
+                <!-- WATCHLIST -->
+                <div class="watchlist">
+                    <!-- form submits POST request to add specific listing to watchlist -->
+                    <form action="{% url 'watchlistings' listing.id %}" method="post">
+                        <!-- protect form against Cross-Site Request Forgery attacks -->
+                        {% csrf_token %}
+                        <!-- send user ID with form submission -->
+                        <input type="hidden" name="watch" value="{{ user.id }}">
+                        <!-- if listing in user's watchlist, display remove button -->
+                        {% if listing in user.watchlist.all %}
+                            <button type="submit">Remove from Watchlist</button>
+                        <!-- else display add button -->
+                        {% else %}
+                            <button type="submit">Add to Watchlist</button>
+                        {% endif %}
+                    </form>
+                </div>
+
+                <!-- BID -->
+                <div class="bid">
+                    <!-- if user is the seller of this listing, display message -->
+                    {% if user == listing.seller %}
+                        <p>You are the seller of this listing.</p>
+                    {% else %}
+                        <!-- form submits POST request to enter bid -->
+                        <form action="{% url 'bid' listing.id %}" method="post">
+                            {% csrf_token %}
+                            <!-- display number field to enter bid -->
+                            <input type="number" name="bid">
+                            <!-- display submit button -->
+                            <button type="submit">Place Bid</button>
+                            <!-- if bid below starting or highest bid -->
+                            {% if message %}
+                                <!-- display error message -->
+                                <p>{{ message }}</p>
+                            {% endif %}
+                        </form>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+            <!-- CLOSE AUCTION -->
+            <div class="close_auction">
+                <!-- if user is seller & auction is still open -->
+                {% if user == listing.seller and not listing.closed %}
+                    <!-- form submits POST request to close auction -->
+                    <form action="{% url 'close_auction' listing.id %}" method="post">
+                        {% csrf_token %}
+                        <!-- display submit button -->
+                        <button type="submit">Close Auction</button>
+                    </form>
+                {% endif %}
+            </div>
+
+            <!-- WON AUCTION -->
+            <div class="won_auction">
+                <!-- if user won this auction -->
+                {% if user == listing.winner %}
+                    <!-- winning message displays -->
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- COMMENTS FORM -->
+            <div class="comment">
+                <form action="{% url 'comment' listing.id %}" method="post">
+                    {% csrf_token %}
+                    <!-- display text field -->
+                    <textarea name="comment"></textarea>
+                    <!-- display submit button -->
+                    <button type="submit">Add Comment</button>
+                </form>
+            </div>
+
+        {% endif %}
+
+        <!-- DISPLAY ALL COMMENTS -->
+        <div class="all_comments">
+            {% if comments %}
+                <ol>
+                    <!-- for all comments in listing-->
+                    {% for comment in comments %}
+                        <li>
+                            <!-- display each comment & user -->
+                            <span style="color: #5c1a1a;">{{ comment.user }}</span>: {{ comment.comment }}
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

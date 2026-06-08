@@ -1,0 +1,28 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <div class="category_listings">
+        <h1>{{ category.title }} Listings</h1>
+        <ol>
+            <!-- loop through all listings in this category -->
+            {% for listing in listings %}
+                <li>
+                    <!-- display link to each listing -->
+                    <a href="{% url 'listing' listing.id %}">
+                        {{ listing.title }}
+                    </a>
+                    <div class="description">
+                        <div>Price: ${{ listing.price }}</div>
+                        <div>{{ listing.description }}</div>
+                    </div>
+                    <!-- if listing has image -->
+                    {% if listing.image %}
+                        <!-- display image or alternatively title-->
+                        <img src="{{ listing.image }}" alt="{{ listing.title }}" style="width: 200px;">
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+{% endblock %}

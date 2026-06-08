@@ -1,0 +1,17 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h1>Categories</h1>
+    <ul>
+        <!-- loops through all categories -->
+        {% for category in categories %}
+            <li>
+                <!-- display link to each category's listings -->
+                <a href="{% url 'category_listings' category.id %}">
+                    {{ category.title }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

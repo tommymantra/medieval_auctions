@@ -1,0 +1,37 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h1>Watchlist</h1>
+    <ul>
+        <!-- if there are listings in watchlist-->
+        {% if watchlistings %}
+            <!-- loop through all listings in user's watchlist -->
+            {% for listing in watchlistings %}
+                <li>
+                    <div class="container">
+                        <!-- if listing has image -->
+                        {% if listing.image %}
+                            <!-- display image as link to listing -->
+                            <a href="{% url 'listing' listing.id %}">
+                                <img src="{{ listing.image }}" alt="{{ listing.title }}" style="width: 200px;">
+                            </a>
+                        {% endif %}
+                        <div class="listing_text">
+                            <!-- display link to each listing -->
+                            <a href="{% url 'listing' listing.id %}">
+                                <div class="title">{{ listing.title }}</div>
+                            </a>
+                            <div class="description">{{ listing.description }}</div>
+                            <div class="price">${{ listing.price }}</div>
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        <!-- else display message -->
+        {% else %}
+            <p>{{ message }}</p>
+
+        {% endif %}
+    </ul>
+
+{% endblock %}
